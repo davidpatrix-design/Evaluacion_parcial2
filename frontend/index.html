@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gestión Escolar</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header><h1>Sistema de Gestión Escolar</h1><p>Administración de estudiantes y profesores</p></header>
+  <nav>
+    <button class="tab active" data-panel="estudiantes">Estudiantes</button>
+    <button class="tab" data-panel="profesores">Profesores</button>
+    <button class="tab" data-panel="reporte">Reporte</button>
+  </nav>
+  <main>
+    <section id="estudiantes" class="panel active">
+      <h2>Registrar estudiante</h2>
+      <form id="formEstudiante">
+        <input type="hidden" id="estudiante_id">
+        <div class="grid">
+          <label>Nombre<input id="est_nombre" required></label>
+          <label>Apellido<input id="est_apellido" required></label>
+          <label>Fecha de nacimiento<input id="fecha_nacimiento" type="date" required></label>
+          <label>Grado<input id="grado" required></label>
+        </div>
+        <button type="submit">Guardar estudiante</button>
+        <button type="button" class="secondary" id="cancelarEst">Limpiar</button>
+      </form>
+      <h2>Lista de estudiantes</h2>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Fecha nacimiento</th><th>Grado</th><th>Acciones</th></tr></thead><tbody id="listaEstudiantes"></tbody></table></div>
+    </section>
+    <section id="profesores" class="panel">
+      <h2>Registrar profesor</h2>
+      <form id="formProfesor">
+        <input type="hidden" id="profesor_id">
+        <div class="grid">
+          <label>Nombre<input id="prof_nombre" required></label>
+          <label>Apellido<input id="prof_apellido" required></label>
+          <label>Especialidad<input id="especialidad" required></label>
+          <label>Correo electrónico<input id="email" type="email" required></label>
+        </div>
+        <button type="submit">Guardar profesor</button>
+        <button type="button" class="secondary" id="cancelarProf">Limpiar</button>
+      </form>
+      <h2>Lista de profesores</h2>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Especialidad</th><th>Correo</th><th>Acciones</th></tr></thead><tbody id="listaProfesores"></tbody></table></div>
+    </section>
+    <section id="reporte" class="panel">
+      <h2>Reporte general</h2>
+      <p>Total de estudiantes registrados: <strong id="totalEstudiantes">0</strong></p>
+      <button id="imprimir">Imprimir reporte</button>
+    </section>
+    <p id="mensaje" role="status"></p>
+  </main>
+  <script src="scripts.js"></script>
+</body>
+</html>
